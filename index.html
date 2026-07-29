@@ -1,0 +1,423 @@
+<!-- @dsCard group="Mouvement — Site" viewport="1440x900" name="Homepage unifiée" subtitle="Fusion mouvement + (Ré)agir en un seul site, une seule nav" -->
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Restaure — Homepage</title>
+<link rel="stylesheet" href="../../styles.css">
+<script src="../../_ds_bundle.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:var(--font-body);background:var(--creme);scroll-behavior:smooth;overflow-x:hidden}
+h1,h2,h3{font-family:var(--font-display);margin:0}
+.badge{display:inline-flex;padding:6px 16px;border-radius:var(--radius-pill);font-size:var(--text-small);font-weight:700;letter-spacing:.03em;text-transform:uppercase}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:var(--radius-pill);background:rgba(29,29,27,.06);font-size:var(--text-small);font-weight:700}
+.placeholder{color:var(--noir);opacity:.5;font-style:italic}
+a{color:var(--link-color)}a:hover{color:var(--link-hover)}
+.logo-inline svg{width:100%;height:100%;display:block}
+.logo-inline .cls-1{fill:currentColor!important}
+@keyframes wobble{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-14px) rotate(var(--r,0deg))}}
+@keyframes pulseGlow{0%,100%{box-shadow:0 0 0 0 rgba(29,29,27,.18)}50%{box-shadow:0 0 0 16px rgba(29,29,27,0)}}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+@keyframes dashIn{from{stroke-dashoffset:var(--circ)}to{stroke-dashoffset:var(--offset)}}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1)}
+.reveal.in{opacity:1;transform:none}
+.card-hover{transition:transform .35s cubic-bezier(.22,.61,.36,1),box-shadow .35s cubic-bezier(.22,.61,.36,1)}
+.card-hover:hover{transform:translateY(-8px);box-shadow:var(--shadow-card)}
+.nav-link{position:relative;padding-bottom:4px}
+.nav-link::after{content:'';position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--jaune);transform:scaleX(0);transform-origin:left;transition:transform .25s cubic-bezier(.22,.61,.36,1)}
+.nav-link.active::after{transform:scaleX(1)}
+.nav-group{position:relative;padding-bottom:22px;margin-bottom:-22px}
+.mega-menu{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:0;background:var(--creme);border-radius:var(--radius-md);box-shadow:var(--shadow-card);padding:14px;display:flex;flex-direction:column;gap:2px;min-width:260px;opacity:0;pointer-events:none;transition:opacity .18s;z-index:25}
+.nav-group:hover .mega-menu,.nav-group.open .mega-menu{opacity:1;pointer-events:auto}
+.mega-menu a{display:flex;flex-direction:column;gap:2px;padding:10px 14px;border-radius:var(--radius-sm);text-decoration:none;color:var(--noir)!important;text-transform:none!important;letter-spacing:0!important;font-weight:400!important}
+.mega-menu a:hover{background:rgba(29,29,27,.06)}
+.mega-menu a b{font-weight:700;font-size:var(--text-small)}
+.mega-menu a span{font-size:11px;opacity:.6}
+.score-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;filter:drop-shadow(0 6px 18px rgba(0,0,0,.35))}
+.tool-card-v2{border-radius:var(--radius-lg);padding:28px;display:flex;flex-direction:column;gap:12px;color:var(--creme);position:relative;overflow:hidden;transition:transform .3s cubic-bezier(.22,.61,.36,1)}
+.tool-card-v2:hover{transform:translateY(-8px)}
+.video-tile{overflow:hidden;position:relative}
+.video-tile-bg{transition:transform .5s cubic-bezier(.22,.61,.36,1);position:absolute;inset:0;background-size:cover;background-position:center}
+.video-tile:hover .video-tile-bg{transform:scale(1.08)}
+.play-pulse{animation:pulseGlow 2.4s infinite}
+.progress-bar{position:fixed;top:0;left:0;height:3px;background:var(--jaune);z-index:60;transition:width .08s linear}
+.floating-picto{position:absolute;opacity:.35;animation:floaty 6s ease-in-out infinite}
+.picto-wrap{transition:transform .35s cubic-bezier(.22,.61,.36,1)}
+.tool-card:hover .picto-wrap{transform:rotate(-10deg) scale(1.12)}
+.scroll-cue{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);animation:bounce 1.8s ease-in-out infinite;color:var(--jaune);opacity:.7}
+.top-btn{position:fixed;right:26px;bottom:26px;z-index:40;width:52px;height:52px;border-radius:50%;background:var(--noir);color:var(--jaune);display:flex;align-items:center;justify-content:center;border:none;cursor:pointer;font-size:20px;box-shadow:var(--shadow-card);transition:opacity .3s,transform .3s}
+.card-cta a{white-space:normal!important;max-width:100%;text-align:center}
+.tool-card-v2:hover{filter:brightness(1.08)}
+.deep-card{transition:background .3s,color .3s}
+input:focus{outline:none;box-shadow:0 0 0 3px rgba(255,255,89,.6)}
+.chip-hover{transition:background .25s,color .25s}
+.urgency-bar{position:sticky;top:0;z-index:30;background:#c81e1e;color:#fff;padding:9px 40px;display:flex;align-items:center;justify-content:center;gap:24px;flex-wrap:wrap;font-size:var(--text-small)}
+.urgency-bar a{color:#fff;font-weight:700;text-decoration:underline}
+.partner-logo{width:120px;height:60px;background:rgba(29,29,27,.06);border-radius:var(--radius-md);display:flex;align-items:center;justify-content:center;font-size:11px;opacity:.5;flex-shrink:0}
+</style>
+</head><body><div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel">
+const { Button, PictoIcon } = window.RestaureDesignSystem_0181b5;
+const P = "../../assets/photos/";
+const L = "../../assets/logos/";
+const A = "../../assets/";
+
+function TeaserCard({eyebrow,title,desc,href,accent,children}){
+  return <div className="card-hover" style={{background:'var(--surface-2)',borderRadius:'var(--radius-lg)',padding:26,position:'relative',overflow:'hidden',display:'flex',flexDirection:'column',gap:10}}>
+    <div style={{position:'absolute',top:0,left:0,right:0,height:6,background:accent}}/>
+    <span className="badge" style={{background:'rgba(29,29,27,.06)',alignSelf:'flex-start',marginTop:6}}>{eyebrow}</span>
+    <h3 style={{fontSize:'var(--text-h2)',margin:'4px 0 2px'}}>{title}</h3>
+    <p style={{fontSize:'var(--text-body)',opacity:.8,margin:0,flex:1}}>{desc}</p>
+    {children}
+    <Button variant="ghost" size="sm" href={href} style={{alignSelf:'flex-start',marginTop:6}}>Voir plus →</Button>
+  </div>;
+}
+
+function Logo({file,color,width,height,margin}){  const [svg,setSvg]=React.useState(null);
+  React.useEffect(()=>{fetch(L+file).then(r=>r.text()).then(setSvg);},[file]);
+  return <div className="logo-inline" style={{width,height,margin,color,display:'inline-block'}} dangerouslySetInnerHTML={{__html:svg||''}}/>;
+}
+
+function Reveal({children,delay=0,as='div',style}){
+  const ref = React.useRef(null);
+  const [inView,setInView] = React.useState(false);
+  React.useEffect(()=>{
+    const el = ref.current; if(!el) return;
+    const io = new IntersectionObserver(([e])=>{ if(e.isIntersecting){ setInView(true); io.disconnect(); } }, {threshold:.15});
+    io.observe(el);
+    const t = setTimeout(()=>setInView(true), 600); // safety net: IO can be unreliable in some embeds
+    return ()=>{ io.disconnect(); clearTimeout(t); };
+  },[]);
+  const Tag = as;
+  return <Tag ref={ref} className={"reveal"+(inView?" in":"")} style={{transitionDelay:delay+"ms",...style}}>{children}</Tag>;
+}
+
+function useScrollProgress(){
+  const [p,setP] = React.useState(0);
+  React.useEffect(()=>{
+    const onScroll = ()=>{ const h=document.documentElement; const pct=(h.scrollTop)/(h.scrollHeight-h.clientHeight)*100; setP(pct||0); };
+    window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+    return ()=>window.removeEventListener('scroll',onScroll);
+  },[]);
+  return p;
+}
+
+function useActiveSection(ids){
+  const [active,setActive] = React.useState(ids[0]);
+  React.useEffect(()=>{
+    const els = ids.map(id=>document.getElementById(id)).filter(Boolean);
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting) setActive(e.target.id); });
+    }, {rootMargin:'-45% 0px -45% 0px'});
+    els.forEach(el=>io.observe(el));
+    return ()=>io.disconnect();
+  },[ids]);
+  return active;
+}
+
+function UrgencyBar(){
+  return <div className="urgency-bar">
+    <span style={{fontWeight:700}}>Besoin d'aide tout de suite ?</span>
+    <a href="tel:116006">📞 France Victimes — 116 006</a>
+    <a href="tel:3919">📞 Solidarité Femmes — 3919</a>
+    <a href="#reagir" style={{opacity:.9}}>Aller à (Ré)agir ↓</a>
+  </div>;
+}
+
+function MegaGroup({label,items}){
+  const [open,setOpen] = React.useState(false);
+  return <div className={"nav-group"+(open?" open":"")} onClick={()=>setOpen(o=>!o)}>
+    <span className="nav-link" style={{color:label==='(Ré)agir'?'var(--orange)':'var(--jaune)',fontWeight:700,fontSize:14,letterSpacing:'.03em',textTransform:'uppercase',cursor:'pointer',whiteSpace:'nowrap'}}>{label} ▾</span>
+    <div className="mega-menu">
+      {items.map(([href,title,desc])=><a key={href} href={href}><b>{title}</b><span>{desc}</span></a>)}
+    </div>
+  </div>;
+}
+
+function Nav(){
+  const [compact,setCompact] = React.useState(false);
+  React.useEffect(()=>{
+    const onScroll=()=>setCompact(window.scrollY>60);
+    window.addEventListener('scroll',onScroll,{passive:true});
+    return ()=>window.removeEventListener('scroll',onScroll);
+  },[]);
+  return <header style={{position:compact?'sticky':'absolute',top:39,left:0,right:0,zIndex:20,display:'flex',flexWrap:'wrap',alignItems:'center',justifyContent:'space-between',gap:'10px 28px',padding:compact?'12px 40px':'26px 40px',background:compact?'var(--vert-deep)':'transparent',boxShadow:compact?'0 6px 20px rgba(0,0,0,.25)':'none',transition:'padding .3s,background .3s,box-shadow .3s'}}>
+    <a href="index.html" style={{lineHeight:0}}><Logo file="logo-secondary-jaune.svg" color="var(--jaune)" width={150} height={compact?24:30} margin="0"/></a>
+    <nav style={{display:'flex',gap:36,alignItems:'center',flexWrap:'wrap',rowGap:8}}>
+      <a href="former.html" className="nav-link" style={{color:'var(--jaune)',fontWeight:700,fontSize:14,letterSpacing:'.03em',textTransform:'uppercase',textDecoration:'none'}}>Formations</a>
+      <MegaGroup label="Ressources" items={[
+        ["engager.html","S'engager","Annuaire des associations"],
+        ["inspirer.html","S'inspirer","Podcasts et vidéos"],
+        ["outiller.html","S'outiller","Fournisseurs, ressources bien-être, violentomètre"],
+      ]}/>
+      <MegaGroup label="(Ré)agir" items={[
+        ["reagir.html#violentometre","Violentomètre","Évaluer une situation en 2 min"],
+        ["reagir.html","Signaler / WeBlame","Témoigner en toute confidentialité"],
+        ["accompagnement-juridique.html","Accompagnement juridique","Être mis·e en relation avec un·e juriste"],
+      ]}/>
+      <Button variant="jaune" size="sm" href="diagnostic.html">Auto-diagnostic</Button>
+    </nav>
+  </header>;
+}
+
+function ScrollProgressBar(){
+  const p = useScrollProgress();
+  return <div className="progress-bar" style={{width:p+'%'}}/>;
+}
+
+function TopButton(){
+  const [show,setShow] = React.useState(false);
+  React.useEffect(()=>{
+    const onScroll=()=>setShow(window.scrollY>700);
+    window.addEventListener('scroll',onScroll,{passive:true});
+    return ()=>window.removeEventListener('scroll',onScroll);
+  },[]);
+  return <button className="top-btn" onClick={()=>window.scrollTo({top:0,behavior:'smooth'})} style={{opacity:show?1:0,pointerEvents:show?'auto':'none',transform:show?'translateY(0)':'translateY(12px)'}} aria-label="Remonter">↑</button>;
+}
+
+function Hero(){
+  const photos=["kitchen-team-01","gathering-01","jobdating-01","kitchen-team-02","tasting-01","gathering-02","kitchen-team-03"];
+  return <section style={{background:`linear-gradient(180deg,rgba(29,29,27,.55),rgba(29,29,27,.4) 60%,var(--vert-deep) 100%),url(${P}hero-workshop.jpg) center/cover`,padding:'170px 40px 90px',textAlign:'center',position:'relative',overflow:'hidden'}}>
+    <div className="floating-picto" style={{top:520,left:'6%','--r':'-8deg',animationDelay:'0s'}}></div>
+    <div className="floating-picto" style={{top:520,right:'6%','--r':'10deg',animationDelay:'1.2s'}}><PictoIcon name="pouce" color="jaune" size={46}/></div>
+    <div className="floating-picto" style={{bottom:20,left:'4%','--r':'6deg',animationDelay:'2s'}}><PictoIcon name="doigt" color="creme" variant="ligne" size={40}/></div>
+    <PictoIcon name="coeur" color="creme" variant="ligne" size={54}/>
+    <Reveal><Logo file="logo-primary-black.svg" color="var(--jaune)" width={0} height={0} margin="0" style={{display:'none'}}/></Reveal>
+    <Reveal delay={100} as="h1" style={{color:'var(--jaune)',fontSize:45,lineHeight:'var(--lh-tight)',maxWidth:960,margin:'0 auto 26px',display:'block'}}>Transformer durablement<br/>les pratiques<br/>du secteur<br/>de la restauration</Reveal>
+    <Reveal delay={200} as="p" style={{color:'#FDFD59',fontSize:'var(--text-body-lg)',maxWidth:700,margin:'0 auto 34px',lineHeight:'var(--lh-normal)',display:'block'}}>en améliorant à la fois les conditions humaines et l'impact écologique, par la sensibilisation et la formation des professionnel.les.</Reveal>
+    <div className="scroll-cue"></div>
+  </section>;
+}
+
+function ScoreRing({value=72,size=140}){
+  const r=size*0.37, circ=2*Math.PI*r;
+  const ref=React.useRef(null); const [inView,setInView]=React.useState(false);
+  React.useEffect(()=>{ const el=ref.current; if(!el) return; const io=new IntersectionObserver(([e])=>{if(e.isIntersecting){setInView(true);io.disconnect();}},{threshold:.4}); io.observe(el); const t=setTimeout(()=>setInView(true),700); return ()=>{io.disconnect();clearTimeout(t);}; },[]);
+  const offset = circ - (inView? value/100*circ : 0);
+  const c = size/2;
+  return <svg ref={ref} width={size} height={size} viewBox={`0 0 ${size} ${size}`}>
+    <circle cx={c} cy={c} r={r} fill="none" stroke="rgba(255,246,237,.2)" strokeWidth={size*0.086}/>
+    <circle cx={c} cy={c} r={r} fill="none" stroke="var(--jaune)" strokeWidth={size*0.086} strokeLinecap="round" strokeDasharray={circ} strokeDashoffset={offset} transform={`rotate(-90 ${c} ${c})`} style={{transition:'stroke-dashoffset 1.4s cubic-bezier(.22,.61,.36,1)'}}/>
+    <text x={c} y={c+size*0.055} textAnchor="middle" fontFamily="var(--font-display)" fontSize={size*0.21} fill="var(--jaune)">{inView?value:0}%</text>
+  </svg>;
+}
+
+function Hi({children}){
+  return <mark style={{background:'var(--jaune)',color:'var(--noir)',padding:'0 2px',borderRadius:2}}>{children}</mark>;
+}
+
+function Manifeste(){
+  const panels=[
+    {tag:'Vocations',title:"Pour une restauration qui restaure les vocations",photo:'kitchen-team-03',picto:'coeur',
+      body:<>
+        <p style={{margin:'0 0 20px'}}>Le restaurant n'est-il pas un lieu de plaisir et de passion ? Qu'il le soit pour toutes et tous !</p>
+        <p style={{margin:'0 0 20px'}}>Notre volonté ? Que les employé.e.s soient <Hi>écoutés et valorisés</Hi>, que les chef.fe.s d'entreprise soient <Hi>soutenus et entendus</Hi>, que les futurs talents aient envie de se former à nos métiers, et que les client.e.s soient sensibilisé.e.s à notre réalité afin de ne plus mâcher les yeux fermés.</p>
+        <p style={{margin:0}}>Nous souhaitons combler <Hi>dignement</Hi> les 200 000 postes vacants, et retrouver <Hi>le plaisir et la fierté</Hi> de vivre de notre métier.</p>
+      </>},
+    {tag:"L'humain",title:"Pour une restauration qui restaure l'humain",photo:'tasting-01',picto:'pouce',
+      body:<>
+        <p style={{margin:'0 0 20px'}}>Nous, professionnel.le.s de la restauration, sommes convaincu.e.s qu'en rassemblant nos forces autour d'une même table, il est possible d'accélérer et de <Hi>réussir la mutation de notre secteur</Hi>.</p>
+        <p style={{margin:'0 0 20px'}}>Mettons un terme aux violences et au harcèlement, mettons un terme aux maltraitances et aux discriminations ! Restaurons le restaurant, retrouvons le goût d'<Hi>agir ensemble</Hi>, faisons bouger les lignes de la profession pour qu'elle soit le reflet de la société dans laquelle nous souhaitons vivre : plus <Hi>juste</Hi>, plus <Hi>durable</Hi>, plus <Hi>éthique</Hi>, plus <Hi>inclusive</Hi>.</p>
+        <p style={{margin:0}}><Hi>Restaurer, c'est d'abord réparer. Soyons le changement</Hi> que nous voulons voir dans la profession !</p>
+      </>},
+  ];
+  return <>
+  <section id="manifeste" style={{padding:'90px 40px',background:'var(--creme)'}}>
+    <SectionHeading eyebrow="Le manifeste" title="Réparons ensemble la restauration" subtitle="Nous, professionnel.les de la restauration, sommes convaincu.es qu'en rassemblant nos forces, il est possible de réussir la mutation de notre secteur."/>
+    <div style={{maxWidth:1100,margin:'0 auto',display:'flex',flexDirection:'column',gap:64}}>
+      {panels.map((p,i)=><Reveal key={p.tag} delay={i*100} style={{display:'grid',gridTemplateColumns:i%2?'1fr 1.1fr':'1.1fr 1fr',gap:40,alignItems:'center'}}>
+        {i%2===0 && <img src={P+p.photo+'.jpg'} style={{width:'100%',borderRadius:'var(--radius-lg)',aspectRatio:'4/3',objectFit:'cover'}}/>}
+        <div>
+          <PictoIcon name={p.picto} color="vert-light" size={40}/>
+          <span className="badge" style={{background:'rgba(29,29,27,.06)',margin:'14px 0'}}>{p.tag}</span>
+          <h3 style={{fontSize:'var(--text-h1)',margin:'6px 0 14px'}}>{p.title}</h3>
+          <div style={{fontSize:'var(--text-body)',lineHeight:'var(--lh-normal)',opacity:.9}}>{p.body}</div>
+        </div>
+        {i%2===1 && <img src={P+p.photo+'.jpg'} style={{width:'100%',borderRadius:'var(--radius-lg)',aspectRatio:'4/3',objectFit:'cover'}}/>}
+      </Reveal>)}
+    </div>
+    <Reveal style={{textAlign:'center',marginTop:56,display:'block'}}>
+      <Button variant="dark" size="lg" href="#" onClick={(e)=>e.preventDefault()}>Lire le manifeste complet</Button>
+    </Reveal>
+  </section>
+  <section style={{background:'var(--vert-deep)',padding:'64px 40px 100px',position:'relative',textAlign:'center'}}>
+    <Reveal style={{maxWidth:900,margin:'0 auto',display:'block'}}>
+      <div style={{color:'var(--orange)',fontWeight:700,fontSize:'var(--text-h3)',fontFamily:'var(--font-display)',marginBottom:32}}>Ils et elles nous soutiennent déjà</div>
+      <div style={{display:'flex',justifyContent:'center'}}>
+        {["kitchen-team-01","gathering-01","jobdating-01","kitchen-team-02","tasting-01","gathering-02","kitchen-team-03"].map((p,i)=><div key={i} style={{width:88,height:88,borderRadius:'50%',background:`url(${P+p}.jpg) center/cover`,border:'3px solid var(--vert-deep)',marginLeft:i?-18:0,transition:'transform .25s, z-index 0s',cursor:'pointer',position:'relative'}} onMouseEnter={e=>{e.currentTarget.style.transform='scale(1.12) translateY(-6px)';e.currentTarget.style.zIndex=5;}} onMouseLeave={e=>{e.currentTarget.style.transform='none';e.currentTarget.style.zIndex=1;}}/>)}
+      </div>
+    </Reveal>
+    <div style={{position:'absolute',left:'50%',bottom:0,transform:'translate(-50%,50%)'}}>
+      <Button variant="orange" size="lg" href="engager.html">Rejoindre le mouvement</Button>
+    </div>
+  </section>
+  </>;
+}
+
+function Diagnostic(){
+  return <section id="diagnostic" style={{background:'var(--vert-deep)',padding:'0 40px 90px'}}>
+    <Reveal style={{maxWidth:1200,margin:'0 auto',paddingTop:0}}>
+      <div className="card-hover" style={{background:'rgba(255,246,237,.08)',borderRadius:'var(--radius-lg)',padding:44,display:'grid',gridTemplateColumns:'1.4fr 1fr',gap:36,alignItems:'center'}}>
+        <div>
+          <span className="badge" style={{background:'var(--jaune)',color:'var(--noir)',marginBottom:16}}>Auto-diagnostic</span>
+          <h2 style={{color:'var(--jaune)',fontSize:'var(--text-h1)',margin:'16px 0 14px'}}>Où en est votre établissement ?</h2>
+          <p style={{color:'var(--creme)',fontSize:'var(--text-body)',marginBottom:20,opacity:.9}}>Évaluez vos pratiques sociales et écologiques en quelques minutes — sans culpabiliser, avec des pistes concrètes pour progresser.</p>
+          <div style={{display:'flex',gap:10,flexWrap:'wrap',marginBottom:26}}>
+            <span className="chip" style={{background:'rgba(255,246,237,.12)',color:'var(--creme)'}}>5 thématiques</span>
+            <span className="chip" style={{background:'rgba(255,246,237,.12)',color:'var(--creme)'}}>Score détaillé</span>
+            <span className="chip" style={{background:'rgba(255,246,237,.12)',color:'var(--creme)'}}>Recommandations concrètes</span>
+          </div>
+          <Button variant="jaune" size="lg" href="diagnostic.html">Commencer l'auto-diagnostic</Button>
+        </div>
+        <div style={{position:'relative'}}>
+          <img src={P+"tasting-01.jpg"} style={{width:'100%',borderRadius:'var(--radius-lg)',aspectRatio:'4/3',objectFit:'cover',display:'block'}}/>
+          <div className="score-overlay"><ScoreRing value={72} size={132}/><span style={{color:'var(--creme)',fontSize:13,fontWeight:700,textShadow:'0 2px 6px rgba(0,0,0,.5)'}}>Exemple de score</span></div>
+        </div>
+      </div>
+    </Reveal>
+  </section>;
+}
+
+function SectionHeading({eyebrow,title,subtitle,dark}){
+  const fg = dark ? 'var(--creme)' : 'var(--noir)';
+  return <Reveal style={{textAlign:'center',maxWidth:720,margin:'0 auto 48px',display:'block'}}>
+    <span className="badge" style={{background:dark?'rgba(255,246,237,.12)':'rgba(29,29,27,.06)',color:fg,marginBottom:16}}>{eyebrow}</span>
+    <h2 style={{fontSize:'var(--text-display-2)',color:fg,margin:'16px 0 12px'}}>{title}</h2>
+    {subtitle && <p style={{fontSize:'var(--text-body-lg)',color:fg,opacity:.75,margin:0}}>{subtitle}</p>}
+  </Reveal>;
+}
+
+function PlayButton({size=56,iconSize=14,pulse}){
+  return <div className={pulse?"play-pulse":""} style={{width:size,height:size,borderRadius:'50%',background:'var(--jaune)',display:'flex',alignItems:'center',justifyContent:'center',flexShrink:0}}>
+    <div style={{width:0,height:0,borderTop:iconSize+'px solid transparent',borderBottom:iconSize+'px solid transparent',borderLeft:(iconSize*1.6)+'px solid var(--noir)',marginLeft:3}}/>
+  </div>;
+}
+
+function Outils(){
+  const tools = [
+    {id:'inspirer',eyebrow:"Outil 01",title:"S'inspirer",desc:"Podcasts et vidéos de professionnel·les qui transforment leur établissement.",bg:'var(--vert-deep)',fg:'var(--creme)',accent:'var(--jaune)',picto:'coeur',href:'inspirer.html',cta:"Écouter et regarder",img:'tool-toast'},
+    {id:'former',eyebrow:"Outil 02",title:"Se former",desc:"Un catalogue de formations pour les équipes en poste et les écoles hôtelières.",bg:'var(--jaune)',fg:'var(--noir)',accent:'var(--orange)',picto:'doigt',href:'former.html',cta:"Voir le catalogue",img:'tool-formation'},
+    {id:'outiller',eyebrow:"Outil 03",title:"S'outiller",desc:"Fournisseurs engagés, exercices de respiration, violentomètre interactif.",bg:'var(--orange)',fg:'var(--noir)',accent:'var(--vert-deep)',picto:'pouce',href:'outiller.html',cta:"Explorer les outils",img:'violentometre-1',imgExt:'png'},
+  ];
+  return <section style={{padding:'80px 40px',background:'var(--surface-1)'}}>
+    <SectionHeading eyebrow="Nos outils" title="Trois façons d'agir dès aujourd'hui" subtitle="Un outil selon vos besoins, à chaque étape du parcours."/>
+    <Reveal style={{maxWidth:1200,margin:'0 auto',display:'grid',gridTemplateColumns:'repeat(3,1fr)',gap:20,alignItems:'stretch'}}>
+      {tools.map((t,i)=><a key={t.id} href={t.href} style={{textDecoration:'none',display:'flex'}}>
+        <div className="tool-card-v2" style={{background:t.bg,color:t.fg,minHeight:280,width:'100%',padding:0,overflow:'hidden'}}>
+          <div style={{width:'100%',aspectRatio:'16/9',background:`url(${A}${t.img}.${t.imgExt||'jpg'}) center/cover`}}/>
+          <div style={{padding:24,display:'flex',flexDirection:'column',gap:12,flex:1}}>
+          <div style={{width:52,height:52,borderRadius:'50%',background:'rgba(255,255,255,.18)',display:'flex',alignItems:'center',justifyContent:'center'}}>
+            <PictoIcon name={t.picto} color={t.fg==='var(--creme)'?'creme':'noir'} variant={t.fg==='var(--creme)'?'ligne':'solid'} size={26}/>
+          </div>
+          <span className="badge" style={{background:t.accent,color:t.accent===t.fg?t.bg:'var(--creme)',alignSelf:'flex-start'}}>{t.eyebrow}</span>
+          <h3 style={{fontSize:'var(--text-h1)',margin:'6px 0 4px'}}>{t.title}</h3>
+          <p style={{fontSize:'var(--text-body)',opacity:.85,margin:0,flex:1}}>{t.desc}</p>
+          <span style={{fontWeight:700,fontSize:'var(--text-small)',textTransform:'uppercase',letterSpacing:'.03em'}}>{t.cta}</span>
+          </div>
+        </div>
+      </a>)}
+    </Reveal>
+  </section>;
+}
+
+function Partenaires(){
+  return <section id="partenaires" style={{padding:'70px 40px',background:'var(--surface-1)',textAlign:'center'}}>
+    <SectionHeading eyebrow="Partenaires" title="Ils soutiennent le mouvement"/>
+    <Reveal style={{maxWidth:1000,margin:'0 auto',display:'flex',justifyContent:'center',gap:16,flexWrap:'wrap'}}>
+      {[1,2,3,4,5].map(i=><div key={i} className="partner-logo">[LOGO]</div>)}
+    </Reveal>
+    <Reveal delay={80} style={{marginTop:24,display:'block'}}><Button variant="ghost" size="sm" href="#" onClick={(e)=>e.preventDefault()}>Devenir partenaire →</Button></Reveal>
+  </section>;
+}
+
+function Violentometer(){
+  const ref=React.useRef(null); const [inView,setInView]=React.useState(false);
+  React.useEffect(()=>{ const el=ref.current; if(!el) return; const io=new IntersectionObserver(([e])=>{if(e.isIntersecting){setInView(true);io.disconnect();}},{threshold:.5}); io.observe(el); const t=setTimeout(()=>setInView(true),700); return ()=>{io.disconnect();clearTimeout(t);}; },[]);
+  return <div ref={ref} style={{position:'relative',height:16,borderRadius:'var(--radius-pill)',overflow:'hidden',display:'flex',marginTop:6}}>
+    <div style={{flex:1,background:'var(--vert-light)'}}/><div style={{flex:1,background:'var(--orange)'}}/><div style={{flex:1,background:'#c81e1e'}}/>
+    <div style={{position:'absolute',top:-4,width:4,height:24,background:'var(--noir)',borderRadius:2,left:inView?'62%':'0%',transition:'left 1.1s cubic-bezier(.22,.61,.36,1)'}}/>
+  </div>;
+}
+
+function Reagir(){
+  const reflexes=[["Protège-toi","Mets-toi en sécurité, tu n'es pas seul·e."],["Parles-en","À une personne de confiance, sans attendre."],["Signale","Par écrit ou via un tiers de confiance indépendant."]];
+  return <section id="reagir" style={{padding:'70px 40px',background:'var(--orange)'}}>
+    <div style={{maxWidth:1100,margin:'0 auto',background:'var(--surface-2)',borderRadius:'var(--radius-lg)',padding:44,position:'relative',overflow:'hidden'}}>
+      <div style={{position:'absolute',top:0,left:0,right:0,height:6,background:'var(--orange)'}}/>
+      <Reveal style={{display:'grid',gridTemplateColumns:'1.2fr 1fr',gap:44,alignItems:'center'}}>
+        <div>
+          <span className="badge" style={{background:'var(--orange)',color:'var(--noir)',marginBottom:16}}>(Ré)agir</span>
+          <h2 style={{fontSize:'var(--text-display-2)',margin:'16px 0 14px'}}>Témoin ou victime de violence au travail ?</h2>
+          <p style={{fontSize:'var(--text-body-lg)',opacity:.85,marginBottom:24,lineHeight:'var(--lh-normal)'}}>Tu n'es pas seul·e. Trois façons d'agir, au rythme qui te convient.</p>
+          <div style={{display:'grid',gridTemplateColumns:'repeat(3,1fr)',gap:12,marginBottom:24}}>
+            {reflexes.map(([t,d])=><div key={t} style={{background:'var(--creme)',borderRadius:'var(--radius-md)',padding:16}}>
+              <div style={{fontWeight:700,marginBottom:4,fontSize:'var(--text-small)'}}>{t}</div>
+              <div style={{fontSize:'var(--text-small)',opacity:.75,lineHeight:'var(--lh-normal)'}}>{d}</div>
+            </div>)}
+          </div>
+          <div style={{display:'flex',gap:14,flexWrap:'wrap',alignItems:'center'}}>
+            <Button variant="orange" size="lg" href="reagir.html" style={{width:434,height:50}}>Accéder à (Ré)agir</Button>
+            <span className="chip">France Victimes · 116 006</span>
+            <span className="chip">Solidarité Femmes · 3919</span>
+          </div>
+        </div>
+        <img src={A+"violentometre-1.png"} style={{width:'100%',borderRadius:'var(--radius-md)',boxShadow:'var(--shadow-card)'}}/>
+      </Reveal>
+    </div>
+  </section>;
+}
+
+function Chip({children}){
+  const [hover,setHover]=React.useState(false);
+  return <span className="chip-hover" style={{padding:'8px 16px',borderRadius:'var(--radius-pill)',fontSize:'var(--text-small)',fontWeight:700,background:hover?'var(--jaune)':'rgba(255,246,237,.12)',color:hover?'var(--noir)':'var(--creme)',cursor:'default'}} onMouseEnter={()=>setHover(true)} onMouseLeave={()=>setHover(false)}>{children}</span>;
+}
+
+function AssoCard({name,theme,loc,image}){
+  return <div className="card-hover card-color-hover" style={{background:'var(--surface-2)',borderRadius:'var(--radius-lg)',overflow:'hidden',display:'flex',flexDirection:'column',height:'100%'}}>
+    <div style={{width:'100%',aspectRatio:'4/3',background:`url(${P}${image}.jpg) center/cover`,display:'flex',alignItems:'flex-start',padding:14}}>
+      <span className="badge" style={{background:'var(--noir)',color:'var(--creme)'}}>ASSOCIATION</span>
+    </div>
+    <div style={{padding:'18px 20px 22px',display:'flex',flexDirection:'column',gap:10,flex:1}}>
+      <h3 style={{fontSize:'var(--text-h3)',margin:0}}>{name}</h3>
+      <div style={{fontSize:'var(--text-small)',opacity:.6}}>{loc}</div>
+      <span className="chip" style={{alignSelf:'flex-start'}}>{theme}</span>
+      <div className="card-cta" style={{marginTop:'auto',paddingTop:6}}>
+        <Button variant="ghost" size="sm" onClick={()=>alert("Prototype — ouvre la fiche de contact de l'association.")}>Contacter l'asso</Button>
+      </div>
+    </div>
+  </div>;
+}
+
+function Engager(){
+  return <section id="engager" style={{padding:'70px 40px',background:'var(--vert-deep)'}}>
+    <SectionHeading dark eyebrow="S'engager" title="Trouver l'association qui vous ressemble" subtitle="Un annuaire filtré par thématique : recrutement inclusif, événements solidaires, aide alimentaire, et plus."/>
+    <Reveal style={{maxWidth:1100,margin:'0 auto',display:'grid',gridTemplateColumns:'repeat(3,1fr)',gap:20,alignItems:'stretch'}}>
+      <AssoCard name="Refettorio Paris" theme="Aide alimentaire" loc="Paris, 75" image="tasting-01"/>
+      <AssoCard name="Les Cuistots Migrateurs" theme="Recruter inclusif" loc="Île-de-France" image="jobdating-01"/>
+      <AssoCard name="Fédération Française des Cuisiniers" theme="Partager son expérience" loc="National" image="kitchen-team-01"/>
+    </Reveal>
+    <Reveal delay={150} style={{textAlign:'center',marginTop:32,display:'block'}}>
+      <Button variant="jaune" size="lg" href="engager.html">Voir tout l'annuaire des associations</Button>
+    </Reveal>
+  </section>;
+}
+
+function Footer(){
+  return <footer style={{background:'var(--noir)',color:'var(--creme)',padding:'48px 40px',textAlign:'center'}}>
+    <div style={{marginBottom:10,fontWeight:700}}>Instagram : <span className="placeholder">[PLACEHOLDER]</span></div>
+    <div style={{marginBottom:28,opacity:.8}}>Nous contacter : hello@mouvement-restaure.com</div>
+    <Logo file="logo-primary-black.svg" color="var(--creme)" width={170} height={38} margin="0 auto"/>
+  </footer>;
+}
+
+function App(){
+  return <>
+    <ScrollProgressBar/>
+    <UrgencyBar/><Nav/><Hero/><Diagnostic/><Manifeste/><Outils/><Partenaires/><Reagir/><Engager/><Footer/>
+    <TopButton/>
+  </>;
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+<template id="__bundler_thumbnail"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" fill="#587300"/><text x="50" y="55" font-size="16" fill="#ffff59" text-anchor="middle" font-family="sans-serif" font-weight="700">RESTAURE</text></svg></template>
+</body></html>

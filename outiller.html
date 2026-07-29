@@ -1,0 +1,25 @@
+<!-- @dsCard group="Mouvement — Site" viewport="1440x900" name="S'outiller" subtitle="Outils pratiques — filtre unifié" -->
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Restaure — S'outiller</title>
+<link rel="stylesheet" href="../../styles.css"><link rel="stylesheet" href="shared.css">
+<script src="../../_ds_bundle.js"></script>
+</head><body><div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="shared.js"></script>
+<script type="text/babel">
+const categories = [
+  {id:'fournisseurs',label:'Fournisseurs & prestataires engagés',count:1},
+  {id:'bienetre',label:'Bien-être & santé mentale',count:1},
+  {id:'evaluer',label:'Évaluer une situation',count:1},
+];
+const items = [
+  {title:"Fournisseurs & prestataires engagés",desc:"[PLACEHOLDER — listing des fournisseurs et prestataires à intégrer]",kicker:"OUTIL",categoryId:'fournisseurs',categoryLabel:'Fournisseurs & prestataires engagés',meta:["Annuaire"],image:"tasting-01",cta:{label:"Consulter le listing",href:"#"}},
+  {title:"Exercices de respiration",desc:"[PLACEHOLDER — pistes audio à intégrer]",kicker:"OUTIL",categoryId:'bienetre',categoryLabel:'Bien-être & santé mentale',meta:["Audio"],image:"gathering-02",cta:{label:"Écouter",href:"#"}},
+  {title:"Violentomètre de la restauration",desc:"Évaluez une situation en 2 minutes — de la vigilance au danger.",kicker:"OUTIL",categoryId:'evaluer',categoryLabel:'Évaluer une situation',meta:["2 min","Interactif"],image:"kitchen-team-02",cta:{label:"En savoir plus",href:"violentometre.html"}},
+];
+ReactDOM.createRoot(document.getElementById('root')).render(
+  <window.FilterPage current="outiller.html" eyebrow="S'outiller" icon="pouce" title="Des outils concrets au quotidien" desc="Ressources pratiques pour agir dès maintenant dans votre établissement." items={items} categories={categories}/>
+);
+</script>
+</body></html>

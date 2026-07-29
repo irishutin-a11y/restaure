@@ -1,0 +1,224 @@
+<!-- @dsCard group="Mouvement — Site" viewport="1440x900" name="Auto-diagnostic" subtitle="Parcours interactif — intro, questionnaire, résultats" -->
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Restaure — Auto-diagnostic</title>
+<link rel="stylesheet" href="../../styles.css"><link rel="stylesheet" href="shared.css">
+<script src="../../_ds_bundle.js"></script>
+<style>
+.format-card{border:1px solid rgba(29,29,27,.15);border-radius:var(--radius-md);padding:20px 22px;cursor:pointer;display:flex;flex-direction:column;gap:2px;background:var(--surface-1);transition:border-color .2s,background .2s}
+.format-card.active{border:2px solid var(--vert-deep);background:var(--surface-2);padding:19px 21px}
+.radio-dot{width:20px;height:20px;border-radius:50%;border:2px solid var(--noir);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.radio-dot.on::after{content:'';width:10px;height:10px;border-radius:50%;background:var(--vert-deep)}
+.pilier-row{display:flex;align-items:center;gap:16px;padding:18px 4px;border-bottom:1px solid rgba(29,29,27,.08)}
+.pilier-row:last-child{border-bottom:none}
+.pilier-num{width:32px;height:32px;border-radius:50%;background:rgba(29,29,27,.06);display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0}
+.meta-row{display:flex;gap:26px;flex-wrap:wrap;align-items:center}
+.meta-item{display:flex;align-items:center;gap:8px;font-size:var(--text-small);opacity:.75}
+.likert-opt{flex:1;padding:16px 14px;border-radius:var(--radius-md);border:1px solid rgba(29,29,27,.15);background:var(--surface-1);cursor:pointer;text-align:center;font-weight:700;font-size:var(--text-small);transition:all .15s}
+.likert-opt.on{background:var(--vert-deep);color:var(--creme);border-color:var(--vert-deep)}
+.likert-opt:hover:not(.on){border-color:var(--vert-deep)}
+.bar-track{height:10px;border-radius:var(--radius-pill);background:rgba(29,29,27,.08);overflow:hidden}
+.bar-fill{height:100%;border-radius:var(--radius-pill);transition:width 1s cubic-bezier(.22,.61,.36,1)}
+</style>
+</head><body><div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="shared.js"></script>
+<script type="text/babel">
+const { Button, Reveal, UrgencyBar, Nav, Footer } = window;
+
+const PILIERS = [
+  {id:'conditions',label:"Conditions de travail",desc:"Organisation, temps de repos et équilibre de vie"},
+  {id:'management',label:"Management & climat d'équipe",desc:"Posture managériale, feedback et cohésion"},
+  {id:'violences',label:"Prévention des violences",desc:"Cadre, signalement et culture du respect"},
+  {id:'inclusivite',label:"Inclusivité & égalité",desc:"Diversité, équité et opportunités"},
+  {id:'sens',label:"Sens & transmission",desc:"Vision, pédagogie et fierté collective"},
+];
+
+const Q_SHORT = [
+  {p:'conditions',t:"Les plannings sont communiqués au moins 1 semaine à l'avance."},
+  {p:'conditions',t:"Le repos hebdomadaire est respecté sans exception."},
+  {p:'conditions',t:"La charge de travail est ajustée selon l'effectif réellement présent."},
+  {p:'management',t:"Les managers reçoivent une formation sur la posture managériale."},
+  {p:'management',t:"Les retours (positifs et négatifs) sont donnés régulièrement, pas seulement en cas d'erreur."},
+  {p:'management',t:"L'équipe se sent à l'aise pour exprimer un désaccord avec un.e supérieur.e."},
+  {p:'violences',t:"Un canal de signalement clair et confidentiel existe et est connu de tous."},
+  {p:'violences',t:"Les comportements limites (blagues, gestes) sont repris immédiatement, sans exception."},
+  {p:'violences',t:"Un.e référent.e est identifié.e pour recueillir une parole difficile."},
+  {p:'inclusivite',t:"Les recrutements et évolutions se font sur des critères explicites et objectivés."},
+  {p:'inclusivite',t:"L'équipe reflète une diversité d'origines, de genres et de parcours à tous les niveaux."},
+  {p:'inclusivite',t:"Des aménagements sont possibles pour les situations de handicap ou de parentalité."},
+  {p:'sens',t:"Les nouveaux arrivants comprennent le projet et les valeurs de l'établissement dès leur arrivée."},
+  {p:'sens',t:"La transmission des savoir-faire est organisée, pas laissée au hasard."},
+  {p:'sens',t:"L'équipe se dit globalement fière de travailler ici."},
+];
+
+const Q_LONG_EXTRA = [
+  {p:'conditions',t:"Les coupures et horaires fractionnés restent exceptionnels."},
+  {p:'conditions',t:"Le droit aux congés est respecté, y compris en haute saison."},
+  {p:'conditions',t:"Le remplacement en cas d'arrêt maladie ne repose pas sur la culpabilisation de l'absent.e."},
+  {p:'management',t:"Les managers sont évalués aussi sur la qualité du climat d'équipe, pas que sur les résultats."},
+  {p:'management',t:"Un entretien individuel a lieu au moins une fois par an."},
+  {p:'violences',t:"Les signalements donnent lieu à une action documentée, pas seulement une écoute."},
+  {p:'violences',t:"La direction communique publiquement sa politique de tolérance zéro."},
+  {p:'inclusivite',t:"L'écart de rémunération à poste égal est suivi et corrigé s'il existe."},
+  {p:'inclusivite',t:"Les horaires et l'organisation prennent en compte les contraintes familiales de chacun.e."},
+  {p:'sens',t:"L'établissement communique sur son impact social et écologique en toute transparence."},
+  {p:'sens',t:"Il existe un temps collectif régulier pour parler du sens du métier, pas seulement de la technique."},
+];
+
+const SCALE = ["Jamais","Parfois","Souvent","Toujours"];
+
+function IconLayers(){return <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polygon points="12,3 2,9 12,15 22,9"/><polyline points="2,14 12,20 22,14"/></svg>;}
+function IconCheck(){return <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M8 6h13M8 12h13M8 18h13M3 6l1 1 2-2M3 12l1 1 2-2M3 18l1 1 2-2"/></svg>;}
+function IconClock(){return <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="9"/><polyline points="12,7 12,12 16,14"/></svg>;}
+
+function band(pct){
+  if(pct<35) return {label:"Point de vigilance",color:'var(--orange)'};
+  if(pct<70) return {label:"Des bases en place, à renforcer",color:'var(--jaune)'};
+  return {label:"Bonnes pratiques installées",color:'var(--vert-light)'};
+}
+
+function Intro({format,setFormat,onStart}){
+  const questions = format==='short'?Q_SHORT:Q_SHORT.concat(Q_LONG_EXTRA);
+  const max = questions.length*3;
+  return <section style={{padding:'56px 40px 90px',background:'var(--creme)'}}>
+    <Reveal style={{maxWidth:900,margin:'0 auto',display:'block'}}>
+      <h1 style={{fontSize:'var(--text-display-1)',margin:'0 0 14px'}}>Faites le point sur votre établissement</h1>
+      <p style={{fontSize:'var(--text-body-lg)',opacity:.8,maxWidth:640,marginBottom:22}}>Un outil simple et accessible pour évaluer vos pratiques sociales — sans culpabiliser, avec des actions concrètes à mettre en place.</p>
+      <div className="meta-row" style={{marginBottom:34}}>
+        <span className="meta-item"><IconLayers/>5 piliers</span>
+        <span className="meta-item"><IconCheck/>{questions.length} questions · score / {max}</span>
+        <span className="meta-item"><IconClock/>~{format==='short'?10:20} min</span>
+      </div>
+      <div style={{fontSize:11,fontWeight:700,letterSpacing:'.04em',textTransform:'uppercase',opacity:.6,marginBottom:10}}>Choisissez votre format</div>
+      <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:14,marginBottom:38}}>
+        <div className={"format-card"+(format==='short'?' active':'')} onClick={()=>setFormat('short')}>
+          <div style={{display:'flex',alignItems:'center',gap:12,marginBottom:2}}>
+            <div className={"radio-dot"+(format==='short'?' on':'')}/><b style={{fontSize:'var(--text-body)'}}>Version courte</b>
+          </div>
+          <span style={{fontSize:'var(--text-small)',opacity:.65,marginLeft:32}}>{Q_SHORT.length} questions · ~10 minutes</span>
+        </div>
+        <div className={"format-card"+(format==='long'?' active':'')} onClick={()=>setFormat('long')}>
+          <div style={{display:'flex',alignItems:'center',gap:12,marginBottom:2}}>
+            <div className={"radio-dot"+(format==='long'?' on':'')}/><b style={{fontSize:'var(--text-body)'}}>Version approfondie</b>
+          </div>
+          <span style={{fontSize:'var(--text-small)',opacity:.65,marginLeft:32}}>{Q_SHORT.length+Q_LONG_EXTRA.length} questions · ~20 minutes</span>
+        </div>
+      </div>
+      <div style={{fontSize:11,fontWeight:700,letterSpacing:'.04em',textTransform:'uppercase',opacity:.6,marginBottom:10}}>Les 5 piliers évalués</div>
+      <div style={{background:'var(--surface-1)',border:'1px solid rgba(29,29,27,.08)',borderRadius:'var(--radius-lg)',padding:'4px 22px',marginBottom:34}}>
+        {PILIERS.map((p,i)=><div key={p.id} className="pilier-row">
+          <div className="pilier-num">{i+1}</div>
+          <div><div style={{fontWeight:700}}>{p.label}</div><div style={{fontSize:'var(--text-small)',opacity:.65}}>{p.desc}</div></div>
+        </div>)}
+      </div>
+      <Button variant="vert-deep" size="lg" onClick={onStart}>Commencer le diagnostic</Button>
+    </Reveal>
+  </section>;
+}
+
+function Quiz({format,onFinish}){
+  const questions = React.useMemo(()=>format==='short'?Q_SHORT:Q_SHORT.concat(Q_LONG_EXTRA),[format]);
+  const [i,setI] = React.useState(0);
+  const [answers,setAnswers] = React.useState({});
+  const q = questions[i];
+  const pilier = PILIERS.find(p=>p.id===q.p);
+  const pct = Math.round((i)/questions.length*100);
+  function choose(v){
+    const next = {...answers,[i]:v};
+    setAnswers(next);
+    if(i<questions.length-1) setTimeout(()=>setI(i+1),200);
+    else setTimeout(()=>onFinish(questions,next),250);
+  }
+  return <section style={{padding:'56px 40px 100px',background:'var(--creme)',minHeight:520,display:'flex',alignItems:'center'}}>
+    <div style={{maxWidth:760,margin:'0 auto',width:'100%'}}>
+      <div style={{display:'flex',justifyContent:'space-between',fontSize:'var(--text-small)',fontWeight:700,marginBottom:8}}>
+        <span style={{opacity:.6}}>Question {i+1} / {questions.length}</span>
+        <span style={{color:'var(--vert-deep)'}}>{pilier.label}</span>
+      </div>
+      <div className="bar-track" style={{marginBottom:34}}><div className="bar-fill" style={{width:pct+'%',background:'var(--vert-deep)'}}/></div>
+      <h2 style={{fontSize:'var(--text-h1)',marginBottom:30,minHeight:100}}>{q.t}</h2>
+      <div style={{display:'flex',gap:12,flexWrap:'wrap'}}>
+        {SCALE.map((s,v)=><div key={s} className={"likert-opt"+(answers[i]===v?' on':'')} onClick={()=>choose(v)}>{s}</div>)}
+      </div>
+      <div style={{marginTop:28}}>
+        {i>0 && <Button variant="ghost" size="sm" onClick={()=>setI(i-1)}>← Précédent</Button>}
+      </div>
+    </div>
+  </section>;
+}
+
+function Results({questions,answers,format,onRestart}){
+  const total = questions.reduce((s,q,idx)=>s+(answers[idx]||0),0);
+  const max = questions.length*3;
+  const pct = Math.round(total/max*100);
+  const b = band(pct);
+  const perPilier = PILIERS.map(p=>{
+    const qs = questions.map((q,idx)=>({q,idx})).filter(x=>x.q.p===p.id);
+    const s = qs.reduce((a,x)=>a+(answers[x.idx]||0),0);
+    const m = qs.length*3;
+    return {...p,score:s,max:m,pct:m?Math.round(s/m*100):0};
+  });
+  return <section style={{padding:'56px 40px 100px',background:'var(--creme)'}}>
+    <Reveal style={{maxWidth:900,margin:'0 auto',display:'block'}}>
+      <span className="badge" style={{background:'var(--vert-deep)',color:'var(--creme)',marginBottom:16}}>Résultat</span>
+      <h1 style={{fontSize:'var(--text-display-1)',margin:'16px 0 24px'}}>Votre score : {total} / {max}</h1>
+      <div style={{display:'flex',alignItems:'center',gap:16,marginBottom:8}}>
+        <span className="badge" style={{background:b.color,color:'var(--noir)'}}>{b.label}</span>
+        <span style={{fontSize:'var(--text-small)',opacity:.6}}>{pct}% de bonnes pratiques en place</span>
+      </div>
+      <div className="bar-track" style={{marginBottom:40}}><div className="bar-fill" style={{width:pct+'%',background:b.color}}/></div>
+
+      <div style={{fontSize:11,fontWeight:700,letterSpacing:'.04em',textTransform:'uppercase',opacity:.6,marginBottom:14}}>Détail par pilier</div>
+      <div style={{display:'flex',flexDirection:'column',gap:20,marginBottom:44}}>
+        {perPilier.map(p=>{const pb=band(p.pct); return <div key={p.id}>
+          <div style={{display:'flex',justifyContent:'space-between',marginBottom:6}}>
+            <b>{p.label}</b><span style={{opacity:.6,fontSize:'var(--text-small)'}}>{p.score}/{p.max}</span>
+          </div>
+          <div className="bar-track"><div className="bar-fill" style={{width:p.pct+'%',background:pb.color}}/></div>
+        </div>;})}
+      </div>
+
+      <div style={{background:'var(--vert-deep)',borderRadius:'var(--radius-lg)',padding:'30px 34px',marginBottom:34}}>
+        <h3 style={{color:'var(--jaune)',fontSize:'var(--text-h2)',marginBottom:10}}>Et maintenant ?</h3>
+        <p style={{color:'var(--creme)',opacity:.9,fontSize:'var(--text-body)',marginBottom:0}}>
+          {pct<35 && "Plusieurs points méritent une attention rapide. Un accompagnement dédié peut vous aider à structurer un plan d'action."}
+          {pct>=35 && pct<70 && "Des bases existent — nos formations et outils peuvent renforcer les pratiques les moins avancées."}
+          {pct>=70 && "Bravo, les fondamentaux sont là. Continuez à transmettre ces pratiques et à les faire vivre au quotidien."}
+        </p>
+      </div>
+
+      <div style={{display:'flex',gap:12,flexWrap:'wrap'}}>
+        <Button variant="vert-deep" size="lg" href="outiller.html">Découvrir nos ressources</Button>
+        <Button variant="ghost" size="lg" href="former.html">Voir les formations →</Button>
+        {pct<70 && <Button variant="orange" size="lg" href="reagir.html">Être accompagné·e</Button>}
+        <Button variant="ghost" size="lg" onClick={onRestart}>Recommencer</Button>
+      </div>
+    </Reveal>
+  </section>;
+}
+
+function DiagnosticPage(){
+  const [view,setView] = React.useState('intro');
+  const [format,setFormat] = React.useState('short');
+  const [quizData,setQuizData] = React.useState(null);
+  function finish(questions,answers){ setQuizData({questions,answers}); setView('results'); }
+  function restart(){ setQuizData(null); setView('intro'); }
+  return <React.Fragment>
+    <UrgencyBar/><Nav/>
+    <section style={{padding:'22px 40px',background:'var(--surface-1)',borderBottom:'1px solid rgba(29,29,27,.08)',marginTop:100}}>
+      <div style={{maxWidth:900,margin:'0 auto'}}>
+        <div style={{fontSize:11,fontWeight:700,letterSpacing:'.04em',textTransform:'uppercase',opacity:.5}}>(Ré)agir</div>
+        <div style={{fontWeight:700,fontSize:'var(--text-h3)',textTransform:'uppercase',letterSpacing:'.01em'}}>Auto-diagnostic social</div>
+      </div>
+    </section>
+    {view==='intro' && <Intro format={format} setFormat={setFormat} onStart={()=>setView('quiz')}/>}
+    {view==='quiz' && <Quiz format={format} onFinish={finish}/>}
+    {view==='results' && quizData && <Results questions={quizData.questions} answers={quizData.answers} format={format} onRestart={restart}/>}
+    <Footer/>
+  </React.Fragment>;
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<DiagnosticPage/>);
+</script>
+</body></html>
+</content>

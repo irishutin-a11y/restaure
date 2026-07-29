@@ -1,0 +1,37 @@
+<!-- @dsCard group="Mouvement — Site" viewport="1440x900" name="S'engager" subtitle="Annuaire des associations — filtre unifié" -->
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Restaure — S'engager</title>
+<link rel="stylesheet" href="../../styles.css"><link rel="stylesheet" href="shared.css">
+<script src="../../_ds_bundle.js"></script>
+</head><body><div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="shared.js"></script>
+<script type="text/babel">
+const categories = [
+  {id:'recruter',label:'Recruter inclusif',count:2},
+  {id:'evenement',label:'Participer à un évènement solidaire',count:2},
+  {id:'experience',label:'Partager son expérience',count:2},
+  {id:'restaurant',label:'Mettre à disposition son restaurant',count:2},
+  {id:'alimentaire',label:"Produire des repas pour l'aide alimentaire",count:3},
+  {id:'autres',label:'Autres',count:1},
+];
+const items = [
+  {title:"Refettorio Paris",desc:"Transforme des invendus en repas solidaires servis dans un…",kicker:"ASSOCIATION",categoryId:'alimentaire',categoryLabel:"Produire des repas pour l'aide alimentaire",meta:["Paris 11e"],image:"tasting-01",cta:{label:"Contacter l'asso",href:"#",external:true}},
+  {title:"Les Cuistots Migrateurs",desc:"Valorise les talents culinaires des personnes réfugiées par des…",kicker:"ASSOCIATION",categoryId:'recruter',categoryLabel:'Recruter inclusif',meta:["Paris & Île-de-France"],image:"jobdating-01",cta:{label:"Contacter l'asso",href:"#",external:true}},
+  {title:"Banque Alimentaire d'Île-de-France",desc:"Collecte et redistribue des denrées alimentaires aux…",kicker:"ASSOCIATION",categoryId:'alimentaire',categoryLabel:"Produire des repas pour l'aide alimentaire",meta:["Île-de-France"],image:"kitchen-team-01",cta:{label:"Contacter l'asso",href:"#",external:true}},
+  {title:"Les Restos du Cœur",desc:"Distribue des repas, des colis alimentaires et accompagne les…",kicker:"ASSOCIATION",categoryId:'evenement',categoryLabel:'Participer à un évènement solidaire',meta:["National"],image:"gathering-01",cta:{label:"Contacter l'asso",href:"#",external:true}},
+  {title:"Fédération Française des Cuisiniers",desc:"Rassemble les professionnels de la cuisine pour promouvoir les…",kicker:"ASSOCIATION",categoryId:'experience',categoryLabel:'Partager son expérience',meta:["National"],image:"gathering-02",cta:{label:"Contacter l'asso",href:"#",external:true}},
+  {title:"Solidarités Nouvelles pour le Logement",desc:"Accompagne des personnes sans logement grâce à l'hébergement…",kicker:"ASSOCIATION",categoryId:'restaurant',categoryLabel:'Mettre à disposition son restaurant',meta:["National"],image:"kitchen-team-02",cta:{label:"Contacter l'asso",href:"#",external:true}},
+  {title:"Atelier des [XX] engagés",desc:"Anime des ateliers et des rencontres entre chefs pour…",kicker:"ASSOCIATION",categoryId:'experience',categoryLabel:'Partager son expérience',meta:["Lyon"],image:"kitchen-team-03",cta:{label:"Contacter l'asso",href:"#",external:true}},
+  {title:"[PLACEHOLDER — nom asso]",desc:"[PLACEHOLDER — description]",kicker:"ASSOCIATION",categoryId:'alimentaire',categoryLabel:"Produire des repas pour l'aide alimentaire",meta:["[XX]"],cta:{label:"Contacter l'asso",href:"#",external:true}},
+  {title:"[PLACEHOLDER — nom asso]",desc:"[PLACEHOLDER — description]",kicker:"ASSOCIATION",categoryId:'recruter',categoryLabel:'Recruter inclusif',meta:["[XX]"],cta:{label:"Contacter l'asso",href:"#",external:true}},
+  {title:"[PLACEHOLDER — nom asso]",desc:"[PLACEHOLDER — description]",kicker:"ASSOCIATION",categoryId:'evenement',categoryLabel:'Participer à un évènement solidaire',meta:["[XX]"],cta:{label:"Contacter l'asso",href:"#",external:true}},
+  {title:"[PLACEHOLDER — nom asso]",desc:"[PLACEHOLDER — description]",kicker:"ASSOCIATION",categoryId:'restaurant',categoryLabel:'Mettre à disposition son restaurant',meta:["[XX]"],cta:{label:"Contacter l'asso",href:"#",external:true}},
+  {title:"[PLACEHOLDER — nom asso]",desc:"[PLACEHOLDER — description]",kicker:"ASSOCIATION",categoryId:'autres',categoryLabel:'Autres',meta:["[XX]"],cta:{label:"Contacter l'asso",href:"#",external:true}},
+];
+ReactDOM.createRoot(document.getElementById('root')).render(
+  <window.FilterPage current="engager.html" eyebrow="S'engager" icon="pouce" title="Annuaire des associations" desc="Trouvez une association pour agir concrètement dans la restauration." items={items} categories={categories}/>
+);
+</script>
+</body></html>

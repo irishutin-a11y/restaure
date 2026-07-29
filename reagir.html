@@ -1,0 +1,95 @@
+<!-- @dsCard group="Mouvement — Site" viewport="1440x900" name="(Ré)agir" subtitle="3 portes d'entrée égales — sous-identité urgence sur charte Restaure" -->
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Restaure — (Ré)agir</title>
+<link rel="stylesheet" href="../../styles.css"><link rel="stylesheet" href="shared.css">
+<script src="../../_ds_bundle.js"></script>
+<style>
+.reagir-card{background:var(--surface-2);border-radius:var(--radius-lg);padding:30px;display:flex;flex-direction:column;gap:14;height:100%;border-top:6px solid var(--orange)}
+.case-card{background:var(--surface-2);border-radius:var(--radius-md);overflow:hidden;display:flex;flex-direction:column}
+.case-card img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.case-card .case-body{padding:16px 18px 20px;display:flex;flex-direction:column;gap:6}
+</style>
+</head><body><div id="root"></div>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="shared.js"></script>
+<script type="text/babel">
+const { Button, PictoIcon, A, Reveal, UrgencyBar, Nav, Footer } = window;
+
+function Violentometer(){
+  const ref=React.useRef(null); const [inView,setInView]=React.useState(false);
+  React.useEffect(()=>{ const el=ref.current; if(!el) return; const io=new IntersectionObserver(([e])=>{if(e.isIntersecting){setInView(true);io.disconnect();}},{threshold:.5}); io.observe(el); const t=setTimeout(()=>setInView(true),700); return ()=>{io.disconnect();clearTimeout(t);}; },[]);
+  return <div ref={ref} style={{position:'relative',height:16,borderRadius:'var(--radius-pill)',overflow:'hidden',display:'flex',margin:'14px 0'}}>
+    <div style={{flex:1,background:'var(--vert-light)'}}/><div style={{flex:1,background:'var(--orange)'}}/><div style={{flex:1,background:'#c81e1e'}}/>
+    <div style={{position:'absolute',top:-4,width:4,height:24,background:'var(--noir)',borderRadius:2,left:inView?'62%':'0%',transition:'left 1.1s cubic-bezier(.22,.61,.36,1)'}}/>
+  </div>;
+}
+
+const cases = [
+  {title:"Discrimination raciale",desc:"J'ai l'impression qu'on m'empêche d'évoluer dans l'entreprise, au niveau des responsabilités, du poste ou du salaire en raison de mes origines, ma religion, ma couleur de peau.",img:"cas-discrimination"},
+  {title:"Jeu de l'olive",desc:"Je me prends des olives par les membres de mon équipe.",img:"cas-jeu-olive"},
+  {title:"Bizutage",desc:"Je suis en apprentissage et je me fais régulièrement menacer, bousculer et gifler par des collègues sous prétexte que je dois m'intégrer.",img:"cas-bizutage"},
+  {title:"Blagues racistes",desc:"Dans le restaurant où je travaille, l'équipe me fait des blagues racistes, que faire ?",img:"cas-blagues-racistes"},
+];
+
+function ReagirPage(){
+  return <React.Fragment>
+    <UrgencyBar/><Nav/>
+    <section style={{padding:'70px 40px 40px',background:'var(--creme)',textAlign:'center'}}>
+      <Reveal style={{maxWidth:820,margin:'0 auto',display:'block'}}>
+        <span className="badge" style={{background:'var(--orange)',color:'var(--noir)',marginBottom:16}}>(Ré)agir</span>
+        <h1 style={{fontSize:'var(--text-display-1)',margin:'16px 0 14px'}}>Témoin ou victime de violence au travail ?</h1>
+        <p style={{fontSize:'var(--text-body-lg)',opacity:.8,margin:'0 auto'}}>Tu n'es pas seul·e. Trois façons d'agir, au rythme qui te convient — en toute confidentialité.</p>
+      </Reveal>
+    </section>
+    <section style={{padding:'20px 40px 70px',background:'var(--creme)'}}>
+      <Reveal style={{maxWidth:1200,margin:'0 auto',display:'grid',gridTemplateColumns:'repeat(3,1fr)',gap:22}}>
+        <div className="reagir-card">
+          <PictoIcon name="doigt" color="orange" size={40}/>
+          <h3 style={{fontSize:'var(--text-h2)',margin:'12px 0 8px'}}>Évaluer avec le violentomètre</h3>
+          <p style={{fontSize:'var(--text-body)',opacity:.8,flex:1}}>Situe une situation en 2 minutes, de la vigilance au danger.</p>
+          <Violentometer/>
+          <Button variant="orange" size="md" href="#violentometre">Faire le test</Button>
+        </div>
+        <div className="reagir-card">
+          <PictoIcon name="coeur" color="orange" variant="ligne" size={40}/>
+          <h3 style={{fontSize:'var(--text-h2)',margin:'12px 0 8px'}}>Signaler sur WeBlame</h3>
+          <p style={{fontSize:'var(--text-body)',opacity:.8,flex:1}}>Témoigne de façon anonyme et sécurisée sur la plateforme partenaire WeBlame.</p>
+          <Button variant="orange" size="md" href="#" onClick={(e)=>e.preventDefault()}>Témoigner sur WeBlame</Button>
+        </div>
+        <div className="reagir-card">
+          <PictoIcon name="pouce" color="orange" size={40}/>
+          <h3 style={{fontSize:'var(--text-h2)',margin:'12px 0 8px'}}>Être accompagné·e juridiquement</h3>
+          <p style={{fontSize:'var(--text-body)',opacity:.8,flex:1}}>Un formulaire confidentiel pour être mis·e en relation avec un·e juriste partenaire.</p>
+          <Button variant="orange" size="md" href="accompagnement-juridique.html">Remplir le formulaire</Button>
+        </div>
+      </Reveal>
+    </section>
+    <section id="violentometre" style={{padding:'70px 40px',background:'var(--vert-deep)'}}>
+      <Reveal style={{maxWidth:1000,margin:'0 auto',textAlign:'center',display:'block'}}>
+        <h2 style={{color:'var(--creme)',fontSize:'var(--text-display-2)',marginBottom:18}}>Le violentomètre</h2>
+        <img src={A+"violentometre-1.png"} style={{width:'100%',maxWidth:640,borderRadius:'var(--radius-md)',boxShadow:'var(--shadow-card)'}}/>
+        <div style={{display:'flex',gap:12,justifyContent:'center',marginTop:22,flexWrap:'wrap'}}>
+          <Button variant="ghost" size="md" href="violentometre.html" style={{background:'var(--creme)'}}>Voir le violentomètre complet →</Button>
+          <Button variant="orange" size="md" href="violentometre.html">Faire le test</Button>
+        </div>
+      </Reveal>
+    </section>
+    <section style={{padding:'70px 40px',background:'var(--creme)'}}>
+      <Reveal style={{maxWidth:1100,margin:'0 auto',display:'block'}}>
+        <h2 style={{fontSize:'var(--text-h1)',marginBottom:8}}>Cas pratiques</h2>
+        <p style={{opacity:.7,marginBottom:22}}>Des situations réelles pour t'aider à identifier ce qui relève de la violence au travail.</p>
+        <div style={{display:'grid',gridTemplateColumns:'repeat(4,1fr)',gap:16}}>
+          {cases.map(c=><div key={c.title} className="case-card">
+            <img src={A+c.img+'.jpg'} alt={c.title}/>
+            <div className="case-body"><b>{c.title}</b><span style={{fontSize:'var(--text-small)',opacity:.75}}>{c.desc}</span></div>
+          </div>)}
+        </div>
+      </Reveal>
+    </section>
+    <Footer/>
+  </React.Fragment>;
+}
+ReactDOM.createRoot(document.getElementById('root')).render(<ReagirPage/>);
+</script>
+</body></html>
